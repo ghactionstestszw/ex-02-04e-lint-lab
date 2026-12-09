@@ -17,7 +17,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - &checkout
+        uses: actions/checkout@v7
       - id: version
         run: echo "value=1.2.3" >> "$GITHUB_OUTPUT"
       - name: Greet
@@ -34,4 +35,5 @@ jobs:
     needs: [build]
     runs-on: ubuntu-latest
     steps:
+      - *checkout
       - run: echo "deploying"
