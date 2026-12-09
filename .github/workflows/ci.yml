@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      greeting:
+        type: string
+        default: Hello
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: echo "value=1.2.3" >> "$GITHUB_OUTPUT"
+      - name: Greet
+        env:
+          GREETING: ${{ inputs.greeting || 'Hello' }}
+          VERSION: ${{ steps.version.outputs.value }}
+        run: echo "$GREETING from version $VERSION"
+      - name: List files
+        run: ls "$GITHUB_WORKSPACE"
+
+  deploy:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "deploying"
