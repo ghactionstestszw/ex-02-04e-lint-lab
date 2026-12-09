@@ -27,6 +27,8 @@ jobs:
         run: echo "$GREETING from version $VERSION"
       - name: List files
         run: ls "$GITHUB_WORKSPACE"
+      - run: echo "Running in act"
+        if: ${{ env.ACT }}
 
   deploy:
     needs: [build]
